@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nadaraya-fest
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CUSTOMER_PASSWORD
+        sync: false

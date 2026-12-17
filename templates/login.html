@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Login | NadaRaya Fest{% endblock %}
+{% block content %}
+<section class="page-head"><p class="tag">ACCOUNT ACCESS</p><h1>Masuk ke NadaRaya.</h1><p>Login untuk memesan tiket atau mengelola katalog festival.</p></section>
+<section class="paper form-paper">
+<form method="POST" action="{{ url_for('login') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="username">Username</label><input id="username" name="username" required autocomplete="username" placeholder="Masukkan username">
+<label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan password">
+<button class="button" type="submit">Login</button>
+</form><p class="note">Akun demo: admin / admin123 atau customer / customer123.</p>
+</section>
+{% endblock %}
